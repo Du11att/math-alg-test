@@ -236,9 +236,77 @@
       font-size: 0.88rem;
       margin-bottom: 16px;
     }
+
+    .pin-lock {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.97);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .pin-lock.hidden { display: none; }
+
+    .pin-box {
+      width: 100%;
+      max-width: 360px;
+      background: #1e293b;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .pin-box h2 { color: #fbbf24; margin-bottom: 8px; font-size: 1.25rem; }
+    .pin-box p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+
+    .pin-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #0b1220;
+      color: #f8fafc;
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 0.25em;
+      margin-bottom: 12px;
+    }
+
+    .pin-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .pin-err {
+      color: #f87171;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
   </style>
 </head>
 <body>
+  <div class="pin-lock" id="pinLock">
+    <div class="pin-box">
+      <h2>🔒 Кіру коды</h2>
+      <p>Тұрлыбек Дулат — Админ порталына кіру үшін ПИН-кодты енгізіңіз</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" />
+      <button class="pin-btn" onclick="checkPin()">Растау</button>
+      <div class="pin-err" id="pinError"></div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="top-bar">
       <div class="brand">
@@ -277,6 +345,23 @@
   </div>
 
   <script>
+    const ADMIN_PIN = "2026";
+
+    function checkPin() {
+      const val = document.getElementById("pinInput").value.trim();
+      const err = document.getElementById("pinError");
+      if (val === ADMIN_PIN) {
+        document.getElementById("pinLock").classList.add("hidden");
+        err.textContent = "";
+      } else {
+        err.textContent = "ПИН-код қате. Қайта тексеріңіз.";
+      }
+    }
+
+    document.getElementById("pinInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") checkPin();
+    });
+
     function escHtml(str) {
       return String(str)
         .replace(/&/g, "&")
