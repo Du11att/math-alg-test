@@ -244,7 +244,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 9999;
+      z-index: 99999;
       padding: 20px;
     }
 
@@ -301,11 +301,45 @@
     <div class="pin-box">
       <h2>🔒 Кіру коды</h2>
       <p>Тұрлыбек Дулат — Админ порталына кіру үшін ПИН-кодты енгізіңіз</p>
-      <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" />
-      <button class="pin-btn" onclick="checkPin()">Растау</button>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" autocomplete="off" />
+      <button type="button" id="pinSubmitBtn" class="pin-btn">Растау</button>
       <div class="pin-err" id="pinError"></div>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const CORRECT_PIN = "2026";
+      const lockEl = document.getElementById("pinLock");
+      const inputEl = document.getElementById("pinInput");
+      const btnEl = document.getElementById("pinSubmitBtn");
+      const errEl = document.getElementById("pinError");
+
+      function unlockIfValid() {
+        if (!inputEl || !lockEl || !errEl) return;
+        const entered = inputEl.value.trim();
+        if (entered === CORRECT_PIN) {
+          errEl.textContent = "";
+          lockEl.classList.add("hidden");
+          lockEl.style.display = "none";
+        } else {
+          errEl.textContent = "ПИН-код қате. Қайта тексеріңіз.";
+        }
+      }
+
+      if (btnEl) {
+        btnEl.addEventListener("click", unlockIfValid);
+      }
+      if (inputEl) {
+        inputEl.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            unlockIfValid();
+          }
+        });
+      }
+    })();
+  </script>
 
   <div class="container">
     <header class="top-bar">
@@ -320,8 +354,8 @@
     </header>
 
     <div class="nav">
-      <button class="nav-btn active" onclick="showPage('genPage', this)">Рандом генератор</button>
-      <button class="nav-btn" onclick="showPage('bankPage', this)">Барлық сұрақтар базасы</button>
+      <button type="button" class="nav-btn active" onclick="showPage('genPage', this)">Рандом генератор</button>
+      <button type="button" class="nav-btn" onclick="showPage('bankPage', this)">Барлық сұрақтар базасы</button>
     </div>
 
     <section id="genPage" class="page active">
@@ -330,9 +364,9 @@
       </div>
 
       <div class="controls">
-        <button class="btn btn-alg" onclick="generateAlgTicket()">🎲 Алгоритм: рандом билет (2 теория + 1 есеп)</button>
-        <button class="btn btn-sa" onclick="generateSaTicket()">🎲 СА және АГ: рандом билет (1–25)</button>
-        <button class="btn btn-mix" onclick="generateSingleRandom()">⚡ 1 кездейсоқ сұрақ (екеуінен)</button>
+        <button type="button" class="btn btn-alg" onclick="generateAlgTicket()">🎲 Алгоритм: рандом билет (2 теория + 1 есеп)</button>
+        <button type="button" class="btn btn-sa" onclick="generateSaTicket()">🎲 СА және АГ: рандом билет (1–25)</button>
+        <button type="button" class="btn btn-mix" onclick="generateSingleRandom()">⚡ 1 кездейсоқ сұрақ (екеуінен)</button>
       </div>
 
       <div class="ticket-box" id="ticketOutput"></div>
@@ -345,23 +379,6 @@
   </div>
 
   <script>
-    const ADMIN_PIN = "2026";
-
-    function checkPin() {
-      const val = document.getElementById("pinInput").value.trim();
-      const err = document.getElementById("pinError");
-      if (val === ADMIN_PIN) {
-        document.getElementById("pinLock").classList.add("hidden");
-        err.textContent = "";
-      } else {
-        err.textContent = "ПИН-код қате. Қайта тексеріңіз.";
-      }
-    }
-
-    document.getElementById("pinInput").addEventListener("keydown", e => {
-      if (e.key === "Enter") checkPin();
-    });
-
     function escHtml(str) {
       return String(str)
         .replace(/&/g, "&")
@@ -1270,6 +1287,7 @@ int main() {
 
     function toggleAns(id, btn) {
       const el = document.getElementById(id);
+      if (!el) return;
       const isOpen = el.classList.toggle("visible");
       btn.textContent = isOpen ? "Жауабын жасыру" : "Жауабын көру";
     }
@@ -1285,19 +1303,19 @@ int main() {
         <div class="q-item">
           <div class="q-label">1-сұрақ (Теория)</div>
           <div class="q-text">${escHtml(t1.q)}</div>
-          <button class="ans-btn" onclick="toggleAns('gt1', this)">Жауабын көру</button>
+          <button type="button" class="ans-btn" onclick="toggleAns('gt1', this)">Жауабын көру</button>
           <div class="ans-box" id="gt1">${formatAnswer(t1.a, false)}</div>
         </div>
         <div class="q-item">
           <div class="q-label">2-сұрақ (Теория)</div>
           <div class="q-text">${escHtml(t2.q)}</div>
-          <button class="ans-btn" onclick="toggleAns('gt2', this)">Жауабын көру</button>
+          <button type="button" class="ans-btn" onclick="toggleAns('gt2', this)">Жауабын көру</button>
           <div class="ans-box" id="gt2">${formatAnswer(t2.a, false)}</div>
         </div>
         <div class="q-item task">
           <div class="q-label">3-сұрақ (Есеп — толық C++ коды)</div>
           <div class="q-text">${escHtml(task.q)}</div>
-          <button class="ans-btn" onclick="toggleAns('gt3', this)">Жауабын көру</button>
+          <button type="button" class="ans-btn" onclick="toggleAns('gt3', this)">Жауабын көру</button>
           <div class="ans-box" id="gt3">${formatAnswer(task.a, true)}</div>
         </div>
       `;
@@ -1313,13 +1331,13 @@ int main() {
         <div class="q-item">
           <div class="q-label">1-сұрақ (Теория)</div>
           <div class="q-text">${escHtml(t.q1)}</div>
-          <button class="ans-btn" onclick="toggleAns('sa1', this)">Жауабын көру</button>
+          <button type="button" class="ans-btn" onclick="toggleAns('sa1', this)">Жауабын көру</button>
           <div class="ans-box" id="sa1">${formatAnswer(t.a1, false)}</div>
         </div>
         <div class="q-item">
           <div class="q-label">2-сұрақ (Теория)</div>
           <div class="q-text">${escHtml(t.q2)}</div>
-          <button class="ans-btn" onclick="toggleAns('sa2', this)">Жауабын көру</button>
+          <button type="button" class="ans-btn" onclick="toggleAns('sa2', this)">Жауабын көру</button>
           <div class="ans-box" id="sa2">${formatAnswer(t.a2, false)}</div>
         </div>
         <div class="q-item task">
@@ -1346,7 +1364,7 @@ int main() {
         <div class="q-item ${item.isTask ? "task" : ""}">
           <div class="q-label">${escHtml(item.subj)}</div>
           <div class="q-text">${escHtml(item.q)}</div>
-          ${item.a ? `<button class="ans-btn" onclick="toggleAns('rndAns', this)">Жауабын көру</button><div class="ans-box" id="rndAns">${formatAnswer(item.a, item.isCode)}</div>` : ""}
+          ${item.a ? `<button type="button" class="ans-btn" onclick="toggleAns('rndAns', this)">Жауабын көру</button><div class="ans-box" id="rndAns">${formatAnswer(item.a, item.isCode)}</div>` : ""}
         </div>
       `;
     }
@@ -1372,7 +1390,7 @@ int main() {
             ${fAlgT.map((x, i) => `
               <div class="bank-row">
                 <div>${escHtml(x.q)}</div>
-                <button class="ans-btn" onclick="toggleAns('bt-${i}', this)">Жауабын көру</button>
+                <button type="button" class="ans-btn" onclick="toggleAns('bt-${i}', this)">Жауабын көру</button>
                 <div class="ans-box" id="bt-${i}">${formatAnswer(x.a, false)}</div>
               </div>
             `).join("") || "<p>Табылмады</p>"}
@@ -1384,7 +1402,7 @@ int main() {
             ${fAlgE.map((x, i) => `
               <div class="bank-row">
                 <div><strong>${i + 1}.</strong> ${escHtml(x.q)}</div>
-                <button class="ans-btn" onclick="toggleAns('be-${i}', this)">Жауабын көру</button>
+                <button type="button" class="ans-btn" onclick="toggleAns('be-${i}', this)">Жауабын көру</button>
                 <div class="ans-box" id="be-${i}">${formatAnswer(x.a, true)}</div>
               </div>
             `).join("") || "<p>Табылмады</p>"}
@@ -1398,12 +1416,12 @@ int main() {
                 <strong>Билет №${t.num}</strong>
                 <div class="sa-sub">
                   <div>1) ${escHtml(t.q1)}</div>
-                  <button class="ans-btn" onclick="toggleAns('bsa1-${t.num}', this)">Жауабын көру</button>
+                  <button type="button" class="ans-btn" onclick="toggleAns('bsa1-${t.num}', this)">Жауабын көру</button>
                   <div class="ans-box" id="bsa1-${t.num}">${formatAnswer(t.a1, false)}</div>
                 </div>
                 <div class="sa-sub">
                   <div>2) ${escHtml(t.q2)}</div>
-                  <button class="ans-btn" onclick="toggleAns('bsa2-${t.num}', this)">Жауабын көру</button>
+                  <button type="button" class="ans-btn" onclick="toggleAns('bsa2-${t.num}', this)">Жауабын көру</button>
                   <div class="ans-box" id="bsa2-${t.num}">${formatAnswer(t.a2, false)}</div>
                 </div>
                 <div class="sa-sub">
