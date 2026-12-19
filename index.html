@@ -289,82 +289,16 @@
   margin-top: 10px;
   min-height: 20px;
 }
-#adminPanel {
-  max-width: 800px;
-  margin: 30px auto;
-  padding: 25px;
-  background: #101b35;
-  border: 1px solid #263b65;
-  border-radius: 16px;
-  color: white;
-}
-
-.user-card {
-  background: #172544;
-  padding: 16px;
-  margin: 12px 0;
-  border-radius: 12px;
-  border: 1px solid #30466e;
-}
-
-.user-card button {
-  padding: 9px 14px;
-  margin: 8px 5px 0 0;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.approve-btn {
-  background: #16a36a;
-  color: white;
-}
-
-.revoke-btn {
-  background: #dc4444;
-  color: white;
-}
   </style>
 </head>
 <body>
   <div class="pin-lock" id="pinLock">
   <div class="pin-box">
-    <h2>🔐 MathExam жүйесіне кіру</h2>
-    <p id="authMessage">Аккаунтыңа кір немесе жаңа аккаунт тірке.</p>
-
-    <div id="loginBox">
-      <input type="email" id="loginEmail"
-        class="pin-input" placeholder="Email">
-
-      <input type="password" id="loginPassword"
-        class="pin-input" placeholder="Құпиясөз">
-
-      <button class="pin-btn" id="loginBtn">Кіру</button>
-
-      <p>
-        Аккаунтың жоқ па?
-        <button type="button" id="showRegister">Тіркелу</button>
-      </p>
-    </div>
-
-    <div id="registerBox" hidden>
-      <input type="email" id="registerEmail"
-        class="pin-input" placeholder="Email">
-
-      <input type="password" id="registerPassword"
-        class="pin-input" placeholder="Құпиясөз">
-
-      <button class="pin-btn" id="registerBtn">Тіркелу</button>
-
-      <p>
-        Аккаунтың бар ма?
-        <button type="button" id="showLogin">Кіру</button>
-      </p>
-    </div>
-
-    <div class="pin-err" id="authError"></div>
-    <p id="authStatus"></p>
+    <h2>🔒 Кіру коды</h2>
+    <p>Тұрлыбек Дулат — Админ порталына кіру үшін ПИН-кодты енгізіңіз</p>
+    <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" />
+    <button class="pin-btn" onclick="checkPin()">Растау</button>
+    <div class="pin-err" id="pinError"></div>
   </div>
 </div>
     <div class="container">
@@ -858,308 +792,23 @@
     }
 
     generateAlgTicket();
-   </script>
-   <script type="module">
-import { initializeApp } from
-  "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    const ADMIN_PIN = "GitHub2026"; // Өз ПИН-кодыңызға өзгертіңіз
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  setDoc,
-  onSnapshot,
-  collection
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDgY6o0P7cFM7iIVhBm5j0eQWBxhjdWgEw",
-  authDomain: "mathexam-a7e79.firebaseapp.com",
-  projectId: "mathexam-a7e79",
-  storageBucket: "mathexam-a7e79.firebasestorage.app",
-  messagingSenderId: "318954222800",
-  appId: "1:318954222800:web:9b776d82a2178090f99ad5"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// Әкімшінің UID-і
-const ADMIN_UID = "hkLD0JVQDWd6HnFXxbCgOvIH6yh1";
-
-const lock = document.getElementById("pinLock");
-const errorBox = document.getElementById("authError");
-const statusBox = document.getElementById("authStatus");
-
-document.getElementById("showRegister").onclick = () => {
-  document.getElementById("loginBox").hidden = true;
-  document.getElementById("registerBox").hidden = false;
-  errorBox.textContent = "";
-};
-
-document.getElementById("showLogin").onclick = () => {
-  document.getElementById("registerBox").hidden = true;
-  document.getElementById("loginBox").hidden = false;
-  errorBox.textContent = "";
-};
-
-// Тіркелу
-document.getElementById("registerBtn").onclick = async () => {
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-
-  try {
-    errorBox.textContent = "";
-
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await setDoc(doc(db, "users", result.user.uid), {
-      email: email,
-      status: "pending"
-    });
-
-    statusBox.textContent =
-      "Тіркелу сәтті! Әкімшінің растауын күтіңіз.";
-
-  } catch (error) {
-    errorBox.textContent = error.message;
+function checkPin() {
+  const val = document.getElementById("pinInput").value.trim();
+  const err = document.getElementById("pinError");
+  if (val === ADMIN_PIN) {
+    document.getElementById("pinLock").classList.add("hidden");
+    err.textContent = "";
+  } else {
+    err.textContent = "ПИН-код қате. Қайта тексеріңіз.";
   }
-};
+}
 
-// Кіру
-document.getElementById("loginBtn").onclick = async () => {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  try {
-    errorBox.textContent = "";
-
-    await signInWithEmailAndPassword(auth, email, password);
-
-  } catch (error) {
-    errorBox.textContent = "Email немесе құпиясөз қате.";
-  }
-};
-let unsubscribeUser = null;
-
-onAuthStateChanged(auth, user => {
-  if (unsubscribeUser) {
-    unsubscribeUser();
-    unsubscribeUser = null;
-  }
-
-  if (!user) {
-    lock.classList.remove("hidden");
-    statusBox.textContent = "";
-    return;
-  }
-
-  if (user.uid === ADMIN_UID) {
-    lock.classList.add("hidden");
-    statusBox.textContent = "";
-    return;
-  }
-
-  const userRef = doc(db, "users", user.uid);
-
-  unsubscribeUser = onSnapshot(userRef, snapshot => {
-    if (!snapshot.exists()) {
-      lock.classList.remove("hidden");
-      statusBox.textContent = "Аккаунт мәліметтері табылмады.";
-      return;
-    }
-
-    const userData = snapshot.data();
-
-    if (userData.status === "approved") {
-      lock.classList.add("hidden");
-      statusBox.textContent = "";
-    } else if (userData.status === "pending") {
-      lock.classList.remove("hidden");
-      statusBox.textContent = "⏳ Әкімшінің растауын күтіңіз.";
-    } else {
-      lock.classList.remove("hidden");
-      statusBox.textContent =
-        "Бұл аккаунтқа кіруге рұқсат берілмеген.";
-      signOut(auth);
-    }
-  }, error => {
-    lock.classList.remove("hidden");
-    statusBox.textContent = "Деректерді тексеру мүмкін болмады.";
-  });
+document.getElementById("pinInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkPin();
 });
-// ӘКІМШІ ПАНЕЛІ
-<div id="adminPanel" class="hidden">
-  <h2>Әкімші панелі</h2>
-  <p>Тіркелген қолданушыларды басқару</p>
-  <div id="usersList">Жүктелуде...</div>
-</div>
-const adminPanel = document.getElementById("adminPanel");
-const usersList = document.getElementById("usersList");
-
-onAuthStateChanged(auth, user => {
-  if (!user || user.uid !== ADMIN_UID) {
-    adminPanel.classList.add("hidden");
-    return;
-  }
-
-  adminPanel.classList.remove("hidden");
-
-  const usersRef = collection(db, "users");
-
-  onSnapshot(usersRef, snapshot => {
-    usersList.innerHTML = "";
-
-    snapshot.forEach(userDoc => {
-      const data = userDoc.data();
-      const uid = userDoc.id;
-
-      const card = document.createElement("div");
-      card.className = "user-card";
-
-      const email = document.createElement("p");
-      email.textContent = "Email: " + (data.email || "Белгісіз");
-
-      const status = document.createElement("p");
-      status.textContent = "Статус: " + data.status;
-
-      card.appendChild(email);
-      card.appendChild(status);
-
-      if (uid !== ADMIN_UID) {
-        const approveBtn = document.createElement("button");
-        approveBtn.className = "approve-btn";
-        approveBtn.textContent = "Рұқсат беру";
-
-        approveBtn.onclick = async () => {
-          await setDoc(doc(db, "users", uid), {
-            status: "approved"
-          }, { merge: true });
-        };
-
-        const revokeBtn = document.createElement("button");
-        revokeBtn.className = "revoke-btn";
-        revokeBtn.textContent = "Бұғаттау";
-
-        revokeBtn.onclick = async () => {
-          await setDoc(doc(db, "users", uid), {
-            status: "revoked"
-          }, { merge: true });
-        };
-
-        card.appendChild(approveBtn);
-        card.appendChild(revokeBtn);
-      }
-
-      usersList.appendChild(card);
-    });
-  });
-});
-// ӘКІМШІ ПАНЕЛІ
-
-
-let unsubscribeUsers = null;
-
-onAuthStateChanged(auth, user => {
-  if (unsubscribeUsers) {
-    unsubscribeUsers();
-    unsubscribeUsers = null;
-  }
-
-  if (!user || user.uid !== ADMIN_UID) {
-    adminPanel.classList.add("hidden");
-    return;
-  }
-
-  adminPanel.classList.remove("hidden");
-
-  const usersRef = collection(db, "users");
-
-  unsubscribeUsers = onSnapshot(usersRef, snapshot => {
-    usersList.innerHTML = "";
-
-    snapshot.forEach(userDoc => {
-      const data = userDoc.data();
-      const uid = userDoc.id;
-
-      if (uid === ADMIN_UID) return;
-
-      const card = document.createElement("div");
-      card.className = "user-card";
-
-      const email = document.createElement("p");
-      email.textContent = "Email: " + (data.email || "Белгісіз");
-
-      const status = document.createElement("p");
-      status.textContent = "Статус: " + (data.status || "Белгісіз");
-
-      card.appendChild(email);
-      card.appendChild(status);
-
-      const approveBtn = document.createElement("button");
-      approveBtn.className = "approve-btn";
-      approveBtn.textContent = "Рұқсат беру";
-
-      approveBtn.onclick = async () => {
-        try {
-          await setDoc(doc(db, "users", uid), {
-            status: "approved"
-          }, { merge: true });
-        } catch (error) {
-          alert("Қате: " + error.message);
-        }
-      };
-
-      const revokeBtn = document.createElement("button");
-      revokeBtn.className = "revoke-btn";
-      revokeBtn.textContent = "Бұғаттау";
-
-      revokeBtn.onclick = async () => {
-        try {
-          await setDoc(doc(db, "users", uid), {
-            status: "revoked"
-          }, { merge: true });
-        } catch (error) {
-          alert("Қате: " + error.message);
-        }
-      };
-
-      card.appendChild(approveBtn);
-      card.appendChild(revokeBtn);
-
-      usersList.appendChild(card);
-    });
-  }, error => {
-    usersList.textContent = "Қолданушыларды жүктеу қатесі: " + error.message;
-  });
-});
-
-</script>
-<!-- ӘКІМШІ ПАНЕЛІ -->
-<div id="adminPanel" class="hidden">
-  <h2>Әкімші панелі</h2>
-  <p>Тіркелген қолданушыларды басқару</p>
-
-  <div id="usersList">
-    Жүктелуде...
-  </div>
-</div>
-<!-- ӘКІМШІ ПАНЕЛІ -->
-<div id="adminPanel" class="hidden">
-  <h2>Әкімші панелі</h2>
-  <p>Тіркелген қолданушыларды басқару</p>
-  <div id="usersList">Жүктелуде...</div>
-</div>
+  </script>
 </body>
 </html>
     
