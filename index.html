@@ -154,9 +154,9 @@
       background: transparent;
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -171,13 +171,27 @@
       border-left: 3px solid var(--accent-2);
       border-radius: 8px;
       color: #dcfce7;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .ans-box.visible { display: block; }
+
+    .code-block {
+      margin-top: 4px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #e2e8f0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre;
+      overflow-x: auto;
+      tab-size: 4;
+    }
 
     .search-input {
       width: 100%;
@@ -244,7 +258,7 @@
 
     <section id="genPage" class="page active">
       <div class="hint-box">
-        Ескерту: Алгоритмдер пәнінде теория мен есептердің толық бағдарлама/жауаптары бар. СА және АГ бойынша 25 билеттің тек теориялық сұрақтарының (1, 2-сұрақ) жауабы көрсетіледі.
+        Ескерту: Алгоритмдер есептерінің жауабы толық C++ коды түрінде (#include ... return 0;) берілген. СА және АГ бойынша 25 билеттің тек теориялық сұрақтарының (1, 2-сұрақ) жауабы көрсетіледі.
       </div>
 
       <div class="controls">
@@ -263,6 +277,21 @@
   </div>
 
   <script>
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function formatAnswer(ans, isCode) {
+      if (isCode) {
+        return `<pre class="code-block"><code>${escHtml(ans)}</code></pre>`;
+      }
+      return escHtml(ans);
+    }
+
     const algTheory = [
       { q: "1. Алгоритм ұғымын анықтаңыз. Алгоритмнің негізгі қасиеттерін атаңыз және түсіндіріңіз.", a: "Алгоритм — берілген есепті шешу үшін орындаушыға берілетін анық әрі дәл командалардың шекті тізбегі. Негізгі қасиеттері: дискреттілік (қадамдарға бөлінуі), анықтылық (әр қадамның бірмәнділігі), нәтижелілік (шекті қадамда жауап беруі), жалпылылық (бір типті есептерге жарамдылығы), формалдылық." },
       { q: "2. Алгоритмді ұсынудың қандай тәсілдері бар? Сөздік сипаттау, формула және блок-схема тәсілдерін салыстырыңыз.", a: "Сөздік (табиғи тілде түсіндіру — оқуға оңай, бірақ кейде дәл емес), формула (математикалық жазу — ықшам), блок-схема (графикалық — логиканы көрнекі көрсетеді), псевдокод және бағдарламалау тілі." },
@@ -368,20 +397,18 @@ bool allInside(const vector<Pt>& inner, const vector<Pt>& outer) {
 
 int main() {
     int n, m;
-    cout << "1-копбурыш тобе саны: ";
     cin >> n;
     vector<Pt> A(n);
     for (int i = 0; i < n; ++i) cin >> A[i].x >> A[i].y;
 
-    cout << "2-копбурыш тобе саны: ";
     cin >> m;
     vector<Pt> B(m);
     for (int i = 0; i < m; ++i) cin >> B[i].x >> B[i].y;
 
-    cout << "S1 = " << area(A) << ", S2 = " << area(B) << endl;
-    if (allInside(A, B)) cout << "1-копбурыш 2-синин ишинде" << endl;
-    else if (allInside(B, A)) cout << "2-копбурыш 1-синин ишинде" << endl;
-    else cout << "Бири екиншисинин ишине толык кирмейди" << endl;
+    cout << area(A) << " " << area(B) << endl;
+    if (allInside(A, B)) cout << "A inside B" << endl;
+    else if (allInside(B, A)) cout << "B inside A" << endl;
+    else cout << "None inside" << endl;
     return 0;
 }`
       },
@@ -395,7 +422,7 @@ int main() {
     int x1, y1, x2, y2;
     cin >> x1 >> y1 >> x2 >> y2;
     bool ok = (abs(x1 - x2) <= 1 && abs(y1 - y2) <= 1 && !(x1 == x2 && y1 == y2));
-    cout << (ok ? "Раст (Ия)" : "Жалган (Жок)") << endl;
+    cout << (ok ? "TRUE" : "FALSE") << endl;
     return 0;
 }`
       },
@@ -462,7 +489,7 @@ int main() {
         cin >> a[i];
         if (a[i] < 0) sumNeg += a[i];
     }
-    cout << "Терис элементтер косындысы: " << sumNeg << endl;
+    cout << sumNeg << endl;
     return 0;
 }`
       },
@@ -474,7 +501,7 @@ using namespace std;
 int main() {
     double m;
     cin >> m;
-    cout << m / 1000.0 << " тонна" << endl;
+    cout << m / 1000.0 << endl;
     return 0;
 }`
       },
@@ -488,7 +515,7 @@ int main() {
     double h = 0.5;
     while (x <= 5.0 + 1e-9) {
         double y = 5.0 * x * x + 3.0 * x + 7.0;
-        cout << "x = " << x << ", Y = " << y << endl;
+        cout << "x=" << x << " Y=" << y << endl;
         x += h;
     }
     return 0;
@@ -503,17 +530,12 @@ using namespace std;
 int main() {
     int n;
     cin >> n;
-    if (n < 1 || n > 999) {
-        cout << "Диапазоннан тыс" << endl;
-        return 0;
-    }
-    string parity = (n % 2 == 0) ? "жуп " : "так ";
-    string digits;
-    if (n < 10) digits = "бир танбалы сан";
-    else if (n < 100) digits = "еки танбалы сан";
-    else digits = "уш танбалы сан";
-
-    cout << parity << digits << endl;
+    string p = (n % 2 == 0) ? "жуп " : "так ";
+    string d;
+    if (n < 10) d = "бир танбалы сан";
+    else if (n < 100) d = "еки танбалы сан";
+    else d = "уш танбалы сан";
+    cout << p << d << endl;
     return 0;
 }`
       },
@@ -528,7 +550,7 @@ int main() {
     double h = 2.0;
     while (x <= 5.0 + 1e-9) {
         double y = 7.0 * pow(x, 5) + 3.0 * x * x + 7.0;
-        cout << "x = " << x << ", Y = " << y << endl;
+        cout << "x=" << x << " Y=" << y << endl;
         x += h;
     }
     return 0;
@@ -615,124 +637,7 @@ int main() {
       {
         q: "Әрбір енгізілген (0–9) цифрға байланысты оның ағылшынша атауын шығаратын программа құрыңыз (мысалы, 0-zero, 1-one, 2-two...).",
         a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    string names[] = {
-        "zero", "one", "two", "three", "four",
-        "five", "six", "seven", "eight", "nine"
-    };
-    int d;
-    cin >> d;
-    if (d >= 0 && d <= 9) cout << names[d] << endl;
-    else cout << "0-9 аралыгындагы цифр енгизиниз" << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Case: Локатор бағыты C («N», «W», «S», «E») және N1, N2 командалары (1 — солға, -1 — оңға, 2 — 180°) берілген. Осы командалардан кейін локатордың бағытын шығарыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int turnDir(int dir, int cmd) {
-    // 0: N, 1: W, 2: S, 3: E
-    switch (cmd) {
-        case 1:  return (dir + 1) % 4; // солга бурылу
-        case -1: return (dir + 3) % 4; // онга бурылу
-        case 2:  return (dir + 2) % 4; // 180 градус
-        default: return dir;
-    }
-}
-
-int main() {
-    char c;
-    int n1, n2;
-    cin >> c >> n1 >> n2;
-
-    int dir = 0;
-    switch (c) {
-        case 'N': dir = 0; break;
-        case 'W': dir = 1; break;
-        case 'S': dir = 2; break;
-        case 'E': dir = 3; break;
-        default: cout << "Кате багыт"; return 0;
-    }
-
-    dir = turnDir(dir, n1);
-    dir = turnDir(dir, n2);
-
-    char out[] = {'N', 'W', 'S', 'E'};
-    cout << out[dir] << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Мәтін сөздері бос орынмен бөлінген. Ішінде 'а' және 'в' әріптері ең көп кездесетін сөзді табыңыз.",
-        a: `#include <iostream>
-#include <sstream>
-#include <string>
-using namespace std;
-
-int main() {
-    string text;
-    getline(cin, text);
-    stringstream ss(text);
-    string word, bestWord;
-    int maxCount = -1;
-
-    while (ss >> word) {
-        int cnt = 0;
-        for (char ch : word) {
-            if (ch == 'a' || ch == 'A' || ch == 'b' || ch == 'B' ||
-                ch == 'а' || ch == 'А' || ch == 'в' || ch == 'В') {
-                cnt++;
-            }
-        }
-        if (cnt > maxCount) {
-            maxCount = cnt;
-            bestWord = word;
-        }
-    }
-    cout << bestWord << endl;
-    return 0;
-}`
-      },
-      {
-        q: "A және B сандары берілген. Олардың арифметикалық (a+b)/2 және геометриялық (a·b)^(1/2) орталарын табыңыз.",
-        a: `#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main() {
-    double a, b;
-    cin >> a >> b;
-    double arith = (a + b) / 2.0;
-    double geom = sqrt(a * b);
-    cout << "Арифметикалык орта: " << arith << endl;
-    cout << "Геометриялык орта: " << geom << endl;
-    return 0;
-}`
-      },
-      {
-        q: "While: Шаңғышы бірінші күні 10 км жүгірді, келесі күндері P% (0 < P < 50) арттырды. Жалпы қашықтық қай күннен кейін 200 км-ден асатынын анықтаңыз (K және S).",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double p;
-    cin >> p;
-    double dayDist = 10.0;
-    double total = 10.0;
-    int k = 1;
-
-    while (total <= 200.0
-
-    
-   
-     
-     
-   
+#include <string
     
       
      
