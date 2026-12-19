@@ -154,9 +154,9 @@
       background: transparent;
       color: var(--accent);
       border: 1px solid var(--accent);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -166,7 +166,7 @@
     .ans-box {
       display: none;
       margin-top: 10px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       background: rgba(34, 197, 94, 0.08);
       border-left: 3px solid var(--accent-2);
       border-radius: 8px;
@@ -177,21 +177,6 @@
     }
 
     .ans-box.visible { display: block; }
-
-    .code-block {
-      margin-top: 4px;
-      background: #020617;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 10px;
-      padding: 14px 16px;
-      color: #e2e8f0;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      white-space: pre;
-      overflow-x: auto;
-      tab-size: 4;
-    }
 
     .search-input {
       width: 100%;
@@ -236,112 +221,87 @@
       font-size: 0.88rem;
       margin-bottom: 16px;
     }
-
     .pin-lock {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.97);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 99999;
-      padding: 20px;
-    }
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.97);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
 
-    .pin-lock.hidden { display: none; }
+.pin-lock.hidden {
+  display: none;
+}
 
-    .pin-box {
-      width: 100%;
-      max-width: 360px;
-      background: #1e293b;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-    }
+.pin-box {
+  width: 100%;
+  max-width: 360px;
+  background: #1e293b;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+}
 
-    .pin-box h2 { color: #fbbf24; margin-bottom: 8px; font-size: 1.25rem; }
-    .pin-box p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; }
+.pin-box h2 {
+  color: #fbbf24;
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+}
 
-    .pin-input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: #0b1220;
-      color: #f8fafc;
-      font-size: 1.1rem;
-      text-align: center;
-      letter-spacing: 0.25em;
-      margin-bottom: 12px;
-    }
+.pin-box p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
 
-    .pin-btn {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 10px;
-      background: #38bdf8;
-      color: #082f49;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
+.pin-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #0b1220;
+  color: #f8fafc;
+  font-size: 1.1rem;
+  text-align: center;
+  letter-spacing: 0.25em;
+  margin-bottom: 12px;
+}
 
-    .pin-err {
-      color: #f87171;
-      font-size: 0.85rem;
-      margin-top: 10px;
-      min-height: 20px;
-    }
+.pin-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: #082f49;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.pin-err {
+  color: #f87171;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  min-height: 20px;
+}
   </style>
 </head>
 <body>
   <div class="pin-lock" id="pinLock">
-    <div class="pin-box">
-      <h2>🔒 Кіру коды</h2>
-      <p>Тұрлыбек Дулат — Админ порталына кіру үшін ПИН-кодты енгізіңіз</p>
-      <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" autocomplete="off" />
-      <button type="button" id="pinSubmitBtn" class="pin-btn">Растау</button>
-      <div class="pin-err" id="pinError"></div>
-    </div>
+  <div class="pin-box">
+    <h2>🔒 Кіру коды</h2>
+    <p>Тұрлыбек Дулат — Админ порталына кіру үшін ПИН-кодты енгізіңіз</p>
+    <input type="password" id="pinInput" class="pin-input" placeholder="••••" maxlength="10" />
+    <button class="pin-btn" onclick="checkPin()">Растау</button>
+    <div class="pin-err" id="pinError"></div>
   </div>
-
-  <script>
-    (function () {
-      const CORRECT_PIN = "2026";
-      const lockEl = document.getElementById("pinLock");
-      const inputEl = document.getElementById("pinInput");
-      const btnEl = document.getElementById("pinSubmitBtn");
-      const errEl = document.getElementById("pinError");
-
-      function unlockIfValid() {
-        if (!inputEl || !lockEl || !errEl) return;
-        const entered = inputEl.value.trim();
-        if (entered === CORRECT_PIN) {
-          errEl.textContent = "";
-          lockEl.classList.add("hidden");
-          lockEl.style.display = "none";
-        } else {
-          errEl.textContent = "ПИН-код қате. Қайта тексеріңіз.";
-        }
-      }
-
-      if (btnEl) {
-        btnEl.addEventListener("click", unlockIfValid);
-      }
-      if (inputEl) {
-        inputEl.addEventListener("keydown", function (ev) {
-          if (ev.key === "Enter") {
-            ev.preventDefault();
-            unlockIfValid();
-          }
-        });
-      }
-    })();
-  </script>
-
-  <div class="container">
+</div>
+    <div class="container">
     <header class="top-bar">
       <div class="brand">
         <h1>Емтихан билеттерінің рандом генераторы</h1>
@@ -354,19 +314,19 @@
     </header>
 
     <div class="nav">
-      <button type="button" class="nav-btn active" onclick="showPage('genPage', this)">Рандом генератор</button>
-      <button type="button" class="nav-btn" onclick="showPage('bankPage', this)">Барлық сұрақтар базасы</button>
+      <button class="nav-btn active" onclick="showPage('genPage', this)">Рандом генератор</button>
+      <button class="nav-btn" onclick="showPage('bankPage', this)">Барлық сұрақтар базасы</button>
     </div>
 
     <section id="genPage" class="page active">
       <div class="hint-box">
-        Ескерту: Алгоритмдер есептерінің жауабы толық C++ коды түрінде (#include ... return 0;) берілген. СА және АГ бойынша 25 билеттің тек теориялық сұрақтарының (1, 2-сұрақ) жауабы көрсетіледі.
+        Ескерту: Алгоритмдер пәнінде теория мен есептердің жауабы бар. СА және АГ бойынша 25 билеттің тек теориялық сұрақтарының (1, 2-сұрақ) жауабы көрсетіледі.
       </div>
 
       <div class="controls">
-        <button type="button" class="btn btn-alg" onclick="generateAlgTicket()">🎲 Алгоритм: рандом билет (2 теория + 1 есеп)</button>
-        <button type="button" class="btn btn-sa" onclick="generateSaTicket()">🎲 СА және АГ: рандом билет (1–25)</button>
-        <button type="button" class="btn btn-mix" onclick="generateSingleRandom()">⚡ 1 кездейсоқ сұрақ (екеуінен)</button>
+        <button class="btn btn-alg" onclick="generateAlgTicket()">🎲 Алгоритм: рандом билет (2 теория + 1 есеп)</button>
+        <button class="btn btn-sa" onclick="generateSaTicket()">🎲 СА және АГ: рандом билет (1–25)</button>
+        <button class="btn btn-mix" onclick="generateSingleRandom()">⚡ 1 кездейсоқ сұрақ (екеуінен)</button>
       </div>
 
       <div class="ticket-box" id="ticketOutput"></div>
@@ -379,21 +339,6 @@
   </div>
 
   <script>
-    function escHtml(str) {
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-    }
-
-    function formatAnswer(ans, isCode) {
-      if (isCode) {
-        return `<pre class="code-block"><code>${escHtml(ans)}</code></pre>`;
-      }
-      return escHtml(ans);
-    }
-
     const algTheory = [
       { q: "1. Алгоритм ұғымын анықтаңыз. Алгоритмнің негізгі қасиеттерін атаңыз және түсіндіріңіз.", a: "Алгоритм — берілген есепті шешу үшін орындаушыға берілетін анық әрі дәл командалардың шекті тізбегі. Негізгі қасиеттері: дискреттілік (қадамдарға бөлінуі), анықтылық (әр қадамның бірмәнділігі), нәтижелілік (шекті қадамда жауап беруі), жалпылылық (бір типті есептерге жарамдылығы), формалдылық." },
       { q: "2. Алгоритмді ұсынудың қандай тәсілдері бар? Сөздік сипаттау, формула және блок-схема тәсілдерін салыстырыңыз.", a: "Сөздік (табиғи тілде түсіндіру — оқуға оңай, бірақ кейде дәл емес), формула (математикалық жазу — ықшам), блок-схема (графикалық — логиканы көрнекі көрсетеді), псевдокод және бағдарламалау тілі." },
@@ -456,624 +401,37 @@
     ];
 
     const algTasks = [
-      {
-        q: "Жазықтықта екі дөңес көпбұрыш төбелерінің координаталары арқылы тізбектеле берілген. Көпбұрыштардың аудандарын анықтап, біреуі екіншісінің ішіне толығымен кіретіндігін анықтаңыз.",
-        a: `#include <iostream>
-#include <vector>
-#include <cmath>
-using namespace std;
-
-struct Pt { double x, y; };
-
-double area(const vector<Pt>& p) {
-    double s = 0;
-    int n = p.size();
-    for (int i = 0; i < n; ++i) {
-        int j = (i + 1) % n;
-        s += p[i].x * p[j].y - p[j].x * p[i].y;
-    }
-    return fabs(s) * 0.5;
-}
-
-double cross(Pt a, Pt b, Pt c) {
-    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
-}
-
-bool pointInConvex(Pt pt, const vector<Pt>& poly) {
-    int n = poly.size();
-    bool hasPos = false, hasNeg = false;
-    for (int i = 0; i < n; ++i) {
-        double c = cross(poly[i], poly[(i + 1) % n], pt);
-        if (c > 1e-9) hasPos = true;
-        if (c < -1e-9) hasNeg = true;
-    }
-    return !(hasPos && hasNeg);
-}
-
-bool allInside(const vector<Pt>& inner, const vector<Pt>& outer) {
-    for (const auto& pt : inner) {
-        if (!pointInConvex(pt, outer)) return false;
-    }
-    return true;
-}
-
-int main() {
-    int n, m;
-    cin >> n;
-    vector<Pt> A(n);
-    for (int i = 0; i < n; ++i) cin >> A[i].x >> A[i].y;
-
-    cin >> m;
-    vector<Pt> B(m);
-    for (int i = 0; i < m; ++i) cin >> B[i].x >> B[i].y;
-
-    cout << area(A) << " " << area(B) << endl;
-    if (allInside(A, B)) cout << "A inside B" << endl;
-    else if (allInside(B, A)) cout << "B inside A" << endl;
-    else cout << "None inside" << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Шахмат тақтасының екі түрлі шаршысының координаталары берілген: x1, y1, x2, y2 (1–8). «Патша бір жүрісте бір шаршыдан екіншісіне ауыса алады» деген тұжырымның растығын тексеріңіз.",
-        a: `#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main() {
-    int x1, y1, x2, y2;
-    cin >> x1 >> y1 >> x2 >> y2;
-    bool ok = (abs(x1 - x2) <= 1 && abs(y1 - y2) <= 1 && !(x1 == x2 && y1 == y2));
-    cout << (ok ? "TRUE" : "FALSE") << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Жиымның модульдері 1-ден кіші элементтерін жойып, қысқартыңыз да, соңында бос қалған элементтерін нөлдермен толтырыңыз.",
-        a: `#include <iostream>
-#include <vector>
-#include <cmath>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<double> a(n);
-    for (int i = 0; i < n; ++i) cin >> a[i];
-
-    int k = 0;
-    for (int i = 0; i < n; ++i) {
-        if (fabs(a[i]) >= 1.0) {
-            a[k++] = a[i];
-        }
-    }
-    while (k < n) {
-        a[k++] = 0.0;
-    }
-
-    for (int i = 0; i < n; ++i) cout << a[i] << " ";
-    cout << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Жиым элементтерін өсуі бойынша реттеңіз.",
-        a: `#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; ++i) cin >> a[i];
-
-    sort(a.begin(), a.end());
-
-    for (int i = 0; i < n; ++i) cout << a[i] << " ";
-    cout << endl;
-    return 0;
-}`
-      },
-      {
-        q: "n нақты элементтерден тұратын бірөлшемді жиымда: жиымның теріс элементтерінің қосындысын табыңыз.",
-        a: `#include <iostream>
-#include <vector>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<double> a(n);
-    double sumNeg = 0.0;
-    for (int i = 0; i < n; ++i) {
-        cin >> a[i];
-        if (a[i] < 0) sumNeg += a[i];
-    }
-    cout << sumNeg << endl;
-    return 0;
-}`
-      },
-      {
-        q: "М кг салмақ берілген. Оның қанша тонна екенін анықтау керек.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double m;
-    cin >> m;
-    cout << m / 1000.0 << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Y = 5x² + 3x + 7 функциясының x [2..5] аралықта h = 0,5 қадаммен while циклімен шығарыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double x = 2.0;
-    double h = 0.5;
-    while (x <= 5.0 + 1e-9) {
-        double y = 5.0 * x * x + 3.0 * x + 7.0;
-        cout << "x=" << x << " Y=" << y << endl;
-        x += h;
-    }
-    return 0;
-}`
-      },
-      {
-        q: "1-ден 999-ға дейінгі бүтін сан берілген болса, оның сипаттама жолын «жұп екі таңбалы сан», «тақ үш таңбалы сан» т.б. түрінде шығарыңыз.",
-        a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    string p = (n % 2 == 0) ? "жуп " : "так ";
-    string d;
-    if (n < 10) d = "бир танбалы сан";
-    else if (n < 100) d = "еки танбалы сан";
-    else d = "уш танбалы сан";
-    cout << p << d << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Y = 7x⁵ + 3x² + 7 функциясының x [1..5] аралықта h = 2 қадаммен while циклімен шығарыңыз.",
-        a: `#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main() {
-    double x = 1.0;
-    double h = 2.0;
-    while (x <= 5.0 + 1e-9) {
-        double y = 7.0 * pow(x, 5) + 3.0 * x * x + 7.0;
-        cout << "x=" << x << " Y=" << y << endl;
-        x += h;
-    }
-    return 0;
-}`
-      },
-      {
-        q: "Егер оң сан болса оны 1-ге арттырыңыз, егер теріс сан болса оны 1-ге кемітіңіз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double x;
-    cin >> x;
-    if (x > 0) x += 1;
-    else if (x < 0) x -= 1;
-    cout << x << endl;
-    return 0;
-}`
-      },
-      {
-        q: "N натурал саны және s1, s2, ..., sn символдар тізбегі берілген. Символдар тізбегіндегі жай жақшаларды тік жақшалармен алмастырыңыз.",
-        a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    int n;
-    string s;
-    cin >> n >> s;
-    if ((int)s.size() > n) s = s.substr(0, n);
-    for (char &c : s) {
-        if (c == '(') c = '[';
-        else if (c == ')') c = ']';
-    }
-    cout << s << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Пернетақтадан символдар тізбегі енгізілген. Тізбектің ұзындығын анықтаңыз.",
-        a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    string s;
-    getline(cin, s);
-    cout << s.length() << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Берілген n санынан кіші болатын барлық натурал сандардың квадраттарын шығарыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    for (int i = 1; i < n; ++i) {
-        cout << i * i << " ";
-    }
-    cout << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Берілген мәтіндегі нүкте санын есептеңіз.",
-        a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    string s;
-    getline(cin, s);
-    int cnt = 0;
-    for (char c : s) {
-        if (c == '.') cnt++;
-    }
-    cout << cnt << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Әрбір енгізілген (0–9) цифрға байланысты оның ағылшынша атауын шығаратын программа құрыңыз (мысалы, 0-zero, 1-one, 2-two...).",
-        a: `#include <iostream>
-#include <string>
-using namespace std;
-
-int main() {
-    string names[] = {
-        "zero", "one", "two", "three", "four",
-        "five", "six", "seven", "eight", "nine"
-    };
-    int d;
-    cin >> d;
-    if (d >= 0 && d <= 9) cout << names[d] << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Case: Локатор бағыты C («N», «W», «S», «E») және N1, N2 командалары (1 — солға, -1 — оңға, 2 — 180°) берілген. Осы командалардан кейін локатордың бағытын шығарыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int rotateDir(int dir, int cmd) {
-    switch (cmd) {
-        case 1:  return (dir + 1) % 4;
-        case -1: return (dir + 3) % 4;
-        case 2:  return (dir + 2) % 4;
-        default: return dir;
-    }
-}
-
-int main() {
-    char c;
-    int n1, n2;
-    cin >> c >> n1 >> n2;
-
-    int dir = 0;
-    switch (c) {
-        case 'N': dir = 0; break;
-        case 'W': dir = 1; break;
-        case 'S': dir = 2; break;
-        case 'E': dir = 3; break;
-    }
-
-    dir = rotateDir(dir, n1);
-    dir = rotateDir(dir, n2);
-
-    char dirs[] = {'N', 'W', 'S', 'E'};
-    cout << dirs[dir] << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Мәтін сөздері бос орынмен бөлінген. Ішінде 'а' және 'в' әріптері ең көп кездесетін сөзді табыңыз.",
-        a: `#include <iostream>
-#include <sstream>
-#include <string>
-using namespace std;
-
-int main() {
-    string text;
-    getline(cin, text);
-    stringstream ss(text);
-    string w, best;
-    int maxCnt = -1;
-
-    while (ss >> w) {
-        int cnt = 0;
-        for (char ch : w) {
-            if (ch == 'a' || ch == 'A' || ch == 'b' || ch == 'B' ||
-                ch == 'а' || ch == 'А' || ch == 'в' || ch == 'В') {
-                cnt++;
-            }
-        }
-        if (cnt > maxCnt) {
-            maxCnt = cnt;
-            best = w;
-        }
-    }
-    cout << best << endl;
-    return 0;
-}`
-      },
-      {
-        q: "A және B сандары берілген. Олардың арифметикалық (a+b)/2 және геометриялық (a·b)^(1/2) орталарын табыңыз.",
-        a: `#include <iostream>
-#include <cmath>
-using namespace std;
-
-int main() {
-    double a, b;
-    cin >> a >> b;
-    cout << (a + b) / 2.0 << " " << sqrt(a * b) << endl;
-    return 0;
-}`
-      },
-      {
-        q: "While: Шаңғышы бірінші күні 10 км жүгірді, келесі күндері P% (0 < P < 50) арттырды. Жалпы қашықтық қай күннен кейін 200 км-ден асатынын анықтаңыз (K және S).",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double p;
-    cin >> p;
-    double cur = 10.0;
-    double sum = 10.0;
-    int k = 1;
-
-    while (sum <= 200.0) {
-        cur = cur * (1.0 + p / 100.0);
-        sum += cur;
-        k++;
-    }
-
-    cout << k << " " << sum << endl;
-    return 0;
-}`
-      },
-      {
-        q: "K жиын берілген, әр жиын 0-мен аяқталады. Элементтері өсіп немесе кеміп жатқан жиындар санын табыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    int k;
-    cin >> k;
-    int ans = 0;
-
-    for (int i = 0; i < k; ++i) {
-        int prev, cur;
-        cin >> prev;
-        bool inc = true, dec = true;
-        while (cin >> cur && cur != 0) {
-            if (cur <= prev) inc = false;
-            if (cur >= prev) dec = false;
-            prev = cur;
-        }
-        if (inc || dec) ans++;
-    }
-
-    cout << ans << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Кубтың a қабырғасы берілген. Көлемі V = a³ және бетінің ауданы S = 6·a² табыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    double a;
-    cin >> a;
-    cout << "V=" << a * a * a << " S=" << 6.0 * a * a << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Латын әріптері мен (), [], {} жақшаларынан тұратын жол берілген. Дұрыс болса 0, қате болса бірінші қате позициясын, жабылатын жақша жетпесе -1 шығарыңыз.",
-        a: `#include <iostream>
-#include <string>
-#include <stack>
-using namespace std;
-
-bool match(char o, char c) {
-    return (o == '(' && c == ')') ||
-           (o == '[' && c == ']') ||
-           (o == '{' && c == '}');
-}
-
-int main() {
-    string s;
-    getline(cin, s);
-    stack<pair<char, int>> st;
-
-    for (int i = 0; i < (int)s.size(); ++i) {
-        char c = s[i];
-        if (c == '(' || c == '[' || c == '{') {
-            st.push({c, i + 1});
-        } else if (c == ')' || c == ']' || c == '}') {
-            if (st.empty() || !match(st.top().first, c)) {
-                cout << (i + 1) << endl;
-                return 0;
-            }
-            st.pop();
-        }
-    }
-
-    cout << (st.empty() ? 0 : -1) << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Пернетақтадан енгізілген адам жасына байланысты оны мектеп жасына дейінгі бала, оқушы, жұмысшы, зейнеткер топтарына жатқызыңыз.",
-        a: `#include <iostream>
-using namespace std;
-
-int main() {
-    int age;
-    cin >> age;
-    if (age < 7) cout << "Мектеп жасына дейинги бала" << endl;
-    else if (age < 18) cout << "Окушы" << endl;
-    else if (age < 63) cout << "Жумысшы" << endl;
-    else cout << "Зейнеткер" << endl;
-    return 0;
-}`
-      },
-      {
-        q: "M ретті A квадрат матрицасы берілген. Негізгі диагональға параллель әрбір диагональ элементтерінің арифметикалық орташасын табыңыз.",
-        a: `#include <iostream>
-#include <vector>
-using namespace std;
-
-int main() {
-    int m;
-    cin >> m;
-    vector<vector<double>> a(m, vector<double>(m));
-    for (int i = 0; i < m; ++i)
-        for (int j = 0; j < m; ++j)
-            cin >> a[i][j];
-
-    for (int d = -(m - 1); d <= m - 1; ++d) {
-        double sum = 0;
-        int cnt = 0;
-        for (int i = 0; i < m; ++i) {
-            int j = i + d;
-            if (j >= 0 && j < m) {
-                sum += a[i][j];
-                cnt++;
-            }
-        }
-        cout << (sum / cnt) << endl;
-    }
-    return 0;
-}`
-      },
-      {
-        q: "N өлшемді бүтін санды массивтен екі реттен артық кездесетін барлық элементтерді алып тастап, жаңа өлшемі мен мазмұнын шығарыңыз.",
-        a: `#include <iostream>
-#include <vector>
-#include <map>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    map<int, int> freq;
-    for (int i = 0; i < n; ++i) {
-        cin >> a[i];
-        freq[a[i]]++;
-    }
-
-    vector<int> res;
-    for (int x : a) {
-        if (freq[x] <= 2) res.push_back(x);
-    }
-
-    cout << res.size() << endl;
-    for (int x : res) cout << x << " ";
-    cout << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Бір өлшемді массивті өсу ретімен шығарыңыз.",
-        a: `#include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; ++i) cin >> a[i];
-
-    sort(a.begin(), a.end());
-
-    for (int i = 0; i < n; ++i) cout << a[i] << " ";
-    cout << endl;
-    return 0;
-}`
-      },
-      {
-        q: "N кездейсоқ элементтен тұратын массивтің тақ элементтерінің санын анықтаңыз.",
-        a: `#include <iostream>
-#include <vector>
-#include <cstdlib>
-#include <ctime>
-using namespace std;
-
-int main() {
-    int n;
-    cin >> n;
-    srand(time(0));
-    vector<int> a(n);
-    int odd = 0;
-
-    for (int i = 0; i < n; ++i) {
-        a[i] = rand() % 100;
-        if (a[i] % 2 != 0) odd++;
-    }
-    cout << odd << endl;
-    return 0;
-}`
-      },
-      {
-        q: "Декке бірнеше бүтін сан енгізіңіз: бір бөлігін басына, бір бөлігін соңына қосыңыз. Содан кейін екі шетінен кезекпен алып, дек күйін көрсетіңіз.",
-        a: `#include <iostream>
-#include <deque>
-using namespace std;
-
-void showDeque(const deque<int>& dq) {
-    if (dq.empty()) cout << "empty";
-    for (int x : dq) cout << x << " ";
-    cout << endl;
-}
-
-int main() {
-    deque<int> dq;
-    dq.push_front(1);
-    dq.push_front(2);
-    dq.push_back(3);
-    dq.push_back(4);
-    showDeque(dq);
-
-    bool frontTurn = true;
-    while (!dq.empty()) {
-        if (frontTurn) dq.pop_front();
-        else dq.pop_back();
-        showDeque(dq);
-        frontTurn = !frontTurn;
-    }
-    return 0;
-}`
-      }
+      { q: "Жазықтықта екі дөңес көпбұрыш төбелерінің координаталары арқылы тізбектеле берілген. Көпбұрыштардың аудандарын анықтап, біреуі екіншісінің ішіне толығымен кіретіндігін анықтаңыз.", a: "Шешімі: Ауданды Гаусс формуласымен (Shoelace) есептейді: S = 0.5 * |∑(x[i]*y[i+1] - x[i+1]*y[i])|. Ішкілігін тексеру: бір көпбұрыштың барлық төбелері екіншісінің ішінде жатса (барлық қабырғалар бойынша векторлық көбейтінді таңбасы бірдей болса), ол толық ішіне кіреді." },
+      { q: "Шахмат тақтасының екі түрлі шаршысының координаталары берілген: x1, y1, x2, y2 (1–8). «Патша бір жүрісте бір шаршыдан екіншісіне ауыса алады» деген тұжырымның растығын тексеріңіз.", a: "bool canMove = (abs(x1 - x2) <= 1 && abs(y1 - y2) <= 1);\ncout << (canMove ? \"YES\" : \"NO\");" },
+      { q: "Жиымның модульдері 1-ден кіші элементтерін жойып, қысқартыңыз да, соңында бос қалған элементтерін нөлдермен толтырыңыз.", a: "int k = 0;\nfor(int i=0; i<n; i++) if(abs(a[i]) >= 1) a[k++] = a[i];\nwhile(k < n) a[k++] = 0;" },
+      { q: "Жиым элементтерін өсуі бойынша реттеңіз.", a: "for(int i=0; i<n-1; i++)\n  for(int j=0; j<n-i-1; j++)\n    if(a[j] > a[j+1]) swap(a[j], a[j+1]);\n(немесе std::sort(a, a+n);)" },
+      { q: "n нақты элементтерден тұратын бірөлшемді жиымда: жиымның теріс элементтерінің қосындысын табыңыз.", a: "double sum = 0;\nfor(int i=0; i<n; i++) if(a[i] < 0) sum += a[i];\ncout << sum;" },
+      { q: "М кг салмақ берілген. Оның қанша тонна екенін анықтау керек.", a: "double m; cin >> m;\ncout << m / 1000.0 << \" тонна\";" },
+      { q: "Y = 5x² + 3x + 7 функциясының x [2..5] аралықта h = 0,5 қадаммен while циклімен шығарыңыз.", a: "double x = 2.0;\nwhile(x <= 5.0001) {\n  double y = 5*x*x + 3*x + 7;\n  cout << x << \" -> \" << y << endl;\n  x += 0.5;\n}" },
+      { q: "1-ден 999-ға дейінгі бүтін сан берілген болса, оның сипаттама жолын «жұп екі таңбалы сан», «тақ үш таңбалы сан» т.б. түрінде шығарыңыз.", a: "cout << (n % 2 == 0 ? \"жұп \" : \"тақ \");\nif(n < 10) cout << \"бір таңбалы сан\";\nelse if(n < 100) cout << \"екі таңбалы сан\";\nelse cout << \"үш таңбалы сан\";" },
+      { q: "Y = 7x⁵ + 3x² + 7 функциясының x [1..5] аралықта h = 2 қадаммен while циклімен шығарыңыз.", a: "double x = 1;\nwhile(x <= 5) {\n  cout << x << \" -> \" << 7*pow(x,5) + 3*x*x + 7 << endl;\n  x += 2;\n}" },
+      { q: "Егер оң сан болса оны 1-ге арттырыңыз, егер теріс сан болса оны 1-ге кемітіңіз.", a: "if(x > 0) x++;\nelse if(x < 0) x--;\ncout << x;" },
+      { q: "N натурал саны және s1, s2, ..., sn символдар тізбегі берілген. Символдар тізбегіндегі жай жақшаларды тік жақшалармен алмастырыңыз.", a: "for(char &c : s) {\n  if(c == '(') c = '[';\n  else if(c == ')') c = ']';\n}\ncout << s;" },
+      { q: "Пернетақтадан символдар тізбегі енгізілген. Тізбектің ұзындығын анықтаңыз.", a: "string s; getline(cin, s);\ncout << s.length();" },
+      { q: "Берілген n санынан кіші болатын барлық натурал сандардың квадраттарын шығарыңыз.", a: "for(int i=1; i<n; i++) cout << i*i << \" \";" },
+      { q: "Берілген мәтіндегі нүкте санын есептеңіз.", a: "int cnt = 0;\nfor(char c : s) if(c == '.') cnt++;\ncout << cnt;" },
+      { q: "Әрбір енгізілген (0–9) цифрға байланысты оның ағылшынша атауын шығаратын программа құрыңыз (мысалы, 0-zero, 1-one, 2-two...).", a: "string w[] = {\"zero\",\"one\",\"two\",\"three\",\"four\",\"five\",\"six\",\"seven\",\"eight\",\"nine\"};\nint d; cin >> d;\nif(d>=0 && d<=9) cout << w[d];" },
+      { q: "Case: Локатор бағыты C («N», «W», «S», «E») және N1, N2 командалары (1 — солға, -1 — оңға, 2 — 180°) берілген. Осы командалардан кейін локатордың бағытын шығарыңыз.", a: "string dirs = \"NWSE\"; // солға: +1, оңға: -1, 180°: +2\nint idx = dirs.find(C);\nidx = (idx + N1 + N2 + 8) % 4;\ncout << dirs[idx];" },
+      { q: "Мәтін сөздері бос орынмен бөлінген. Ішінде 'а' және 'в' әріптері ең көп кездесетін сөзді табыңыз.", a: "stringstream ss(text); string w, best;\nint maxCnt = -1;\nwhile(ss >> w) {\n  int c = 0;\n  for(char ch : w) if(ch=='a'||ch=='b'||ch=='а'||ch=='в') c++;\n  if(c > maxCnt) { maxCnt = c; best = w; }\n}\ncout << best;" },
+      { q: "A және B сандары берілген. Олардың арифметикалық (a+b)/2 және геометриялық (a·b)^(1/2) орталарын табыңыз.", a: "cout << (a + b) / 2.0 << \" \" << sqrt(a * b);" },
+      { q: "While: Шаңғышы бірінші күні 10 км жүгірді, келесі күндері P% (0 < P < 50) арттырды. Жалпы қашықтық қай күннен кейін 200 км-ден асатынын анықтаңыз (K және S).", a: "double d = 10, s = 10; int k = 1;\nwhile(s <= 200) {\n  d *= (1 + P / 100.0);\n  s += d; k++;\n}\ncout << k << \" \" << s;" },
+      { q: "K жиын берілген, әр жиын 0-мен аяқталады. Элементтері өсіп немесе кеміп жатқан жиындар санын табыңыз.", a: "Әр жиын үшін bool inc = true, dec = true; көршілес (prev, cur) элементтерін салыстырамыз: cur < prev болса inc = false; cur > prev болса dec = false. Жиын соңында if(inc || dec) count++;" },
+      { q: "Кубтың a қабырғасы берілген. Көлемі V = a³ және бетінің ауданы S = 6·a² табыңыз.", a: "cout << \"V=\" << a*a*a << \" S=\" << 6*a*a;" },
+      { q: "Латын әріптері мен (), [], {} жақшаларынан тұратын жол берілген. Дұрыс болса 0, қате болса бірінші қате позициясын, жабылатын жақша жетпесе -1 шығарыңыз.", a: "Стек (std::stack<char>) қолданылады: ашылатын жақшаны push жасаймыз, жабылатын кезде top сәйкес келсе pop, әйтпесе сол индексті шығарамыз. Соңында стек бос болса 0, бос болмаса -1." },
+      { q: "Пернетақтадан енгізілген адам жасына байланысты оны мектеп жасына дейінгі бала, оқушы, жұмысшы, зейнеткер топтарына жатқызыңыз.", a: "if(age < 6) cout << \"Мектеп жасына дейінгі\";\nelse if(age < 18) cout << \"Оқушы\";\nelse if(age < 63) cout << \"Жұмысшы\";\nelse cout << \"Зейнеткер\";" },
+      { q: "M ретті A квадрат матрицасы берілген. Негізгі диагональға параллель әрбір диагональ элементтерінің арифметикалық орташасын табыңыз.", a: "Әр диагональда (i - j) айырмасы тұрақты болады. k = -(M-1) .. (M-1) аралығында j - i = k шартты элементтерді қосып, санына бөлеміз." },
+      { q: "N өлшемді бүтін санды массивтен екі реттен артық кездесетін барлық элементтерді алып тастап, жаңа өлшемі мен мазмұнын шығарыңыз.", a: "map<int,int> freq; циклмен әр элемент санын есептейміз, сосын тек freq[a[i]] <= 2 болатын элементтерді жаңа vector-ға жинап, өлшемі мен өзін шығарамыз." },
+      { q: "Бір өлшемді массивті өсу ретімен шығарыңыз.", a: "sort(a, a + n);\nfor(int i=0; i<n; i++) cout << a[i] << \" \";" },
+      { q: "N кездейсоқ элементтен тұратын массивтің тақ элементтерінің санын анықтаңыз.", a: "int cnt = 0;\nfor(int i=0; i<n; i++) if(a[i] % 2 != 0) cnt++;\ncout << cnt;" },
+      { q: "Декке бірнеше бүтін сан енгізіңіз: бір бөлігін басына, бір бөлігін соңына қосыңыз. Содан кейін екі шетінен кезекпен алып, дек күйін көрсетіңіз.", a: "deque<int> d; d.push_front(1); d.push_back(2);\nwhile(!d.empty()) {\n  d.pop_front(); // басынан\n  if(!d.empty()) d.pop_back(); // соңынан\n}" }
     ];
 
+    // СА және АГ — 25 билет (тек теориялық 1, 2-сұрақтарға жауап бар)
     const saTickets = [
       {
         num: 1,
@@ -1287,7 +645,6 @@ int main() {
 
     function toggleAns(id, btn) {
       const el = document.getElementById(id);
-      if (!el) return;
       const isOpen = el.classList.toggle("visible");
       btn.textContent = isOpen ? "Жауабын жасыру" : "Жауабын көру";
     }
@@ -1302,21 +659,21 @@ int main() {
         </div>
         <div class="q-item">
           <div class="q-label">1-сұрақ (Теория)</div>
-          <div class="q-text">${escHtml(t1.q)}</div>
-          <button type="button" class="ans-btn" onclick="toggleAns('gt1', this)">Жауабын көру</button>
-          <div class="ans-box" id="gt1">${formatAnswer(t1.a, false)}</div>
+          <div class="q-text">${t1.q}</div>
+          <button class="ans-btn" onclick="toggleAns('gt1', this)">Жауабын көру</button>
+          <div class="ans-box" id="gt1">${t1.a}</div>
         </div>
         <div class="q-item">
           <div class="q-label">2-сұрақ (Теория)</div>
-          <div class="q-text">${escHtml(t2.q)}</div>
-          <button type="button" class="ans-btn" onclick="toggleAns('gt2', this)">Жауабын көру</button>
-          <div class="ans-box" id="gt2">${formatAnswer(t2.a, false)}</div>
+          <div class="q-text">${t2.q}</div>
+          <button class="ans-btn" onclick="toggleAns('gt2', this)">Жауабын көру</button>
+          <div class="ans-box" id="gt2">${t2.a}</div>
         </div>
         <div class="q-item task">
-          <div class="q-label">3-сұрақ (Есеп — толық C++ коды)</div>
-          <div class="q-text">${escHtml(task.q)}</div>
-          <button type="button" class="ans-btn" onclick="toggleAns('gt3', this)">Жауабын көру</button>
-          <div class="ans-box" id="gt3">${formatAnswer(task.a, true)}</div>
+          <div class="q-label">3-сұрақ (Есеп)</div>
+          <div class="q-text">${task.q}</div>
+          <button class="ans-btn" onclick="toggleAns('gt3', this)">Жауабын көру</button>
+          <div class="ans-box" id="gt3">${task.a}</div>
         </div>
       `;
     }
@@ -1330,41 +687,41 @@ int main() {
         </div>
         <div class="q-item">
           <div class="q-label">1-сұрақ (Теория)</div>
-          <div class="q-text">${escHtml(t.q1)}</div>
-          <button type="button" class="ans-btn" onclick="toggleAns('sa1', this)">Жауабын көру</button>
-          <div class="ans-box" id="sa1">${formatAnswer(t.a1, false)}</div>
+          <div class="q-text">${t.q1}</div>
+          <button class="ans-btn" onclick="toggleAns('sa1', this)">Жауабын көру</button>
+          <div class="ans-box" id="sa1">${t.a1}</div>
         </div>
         <div class="q-item">
           <div class="q-label">2-сұрақ (Теория)</div>
-          <div class="q-text">${escHtml(t.q2)}</div>
-          <button type="button" class="ans-btn" onclick="toggleAns('sa2', this)">Жауабын көру</button>
-          <div class="ans-box" id="sa2">${formatAnswer(t.a2, false)}</div>
+          <div class="q-text">${t.q2}</div>
+          <button class="ans-btn" onclick="toggleAns('sa2', this)">Жауабын көру</button>
+          <div class="ans-box" id="sa2">${t.a2}</div>
         </div>
         <div class="q-item task">
           <div class="q-label">3-сұрақ (Есеп — жауапсыз)</div>
-          <div class="q-text">${escHtml(t.q3)}</div>
+          <div class="q-text">${t.q3}</div>
         </div>
       `;
     }
 
     function generateSingleRandom() {
       const pool = [
-        ...algTheory.map(x => ({ subj: "Алгоритмдер (Теория)", q: x.q, a: x.a, isTask: false, isCode: false })),
-        ...algTasks.map(x => ({ subj: "Алгоритмдер (Есеп)", q: x.q, a: x.a, isTask: true, isCode: true })),
-        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • 1-сұрақ)`, q: t.q1, a: t.a1, isTask: false, isCode: false })),
-        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • 2-сұрақ)`, q: t.q2, a: t.a2, isTask: false, isCode: false })),
-        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • Есеп)`, q: t.q3, a: null, isTask: true, isCode: false }))
+        ...algTheory.map(x => ({ subj: "Алгоритмдер (Теория)", q: x.q, a: x.a, isTask: false })),
+        ...algTasks.map(x => ({ subj: "Алгоритмдер (Есеп)", q: x.q, a: x.a, isTask: true })),
+        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • 1-сұрақ)`, q: t.q1, a: t.a1, isTask: false })),
+        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • 2-сұрақ)`, q: t.q2, a: t.a2, isTask: false })),
+        ...saTickets.map(t => ({ subj: `СА және АГ (Билет №${t.num} • Есеп)`, q: t.q3, a: null, isTask: true }))
       ];
       const item = pickRandom(pool);
       document.getElementById("ticketOutput").innerHTML = `
         <div class="ticket-header">
           <div class="ticket-title">Кездейсоқ сұрақ</div>
-          <span style="color: var(--muted); font-size: 0.9rem;">${escHtml(item.subj)}</span>
+          <span style="color: var(--muted); font-size: 0.9rem;">${item.subj}</span>
         </div>
         <div class="q-item ${item.isTask ? "task" : ""}">
-          <div class="q-label">${escHtml(item.subj)}</div>
-          <div class="q-text">${escHtml(item.q)}</div>
-          ${item.a ? `<button type="button" class="ans-btn" onclick="toggleAns('rndAns', this)">Жауабын көру</button><div class="ans-box" id="rndAns">${formatAnswer(item.a, item.isCode)}</div>` : ""}
+          <div class="q-label">${item.subj}</div>
+          <div class="q-text">${item.q}</div>
+          ${item.a ? `<button class="ans-btn" onclick="toggleAns('rndAns', this)">Жауабын көру</button><div class="ans-box" id="rndAns">${item.a}</div>` : ""}
         </div>
       `;
     }
@@ -1389,9 +746,9 @@ int main() {
           <div class="bank-list">
             ${fAlgT.map((x, i) => `
               <div class="bank-row">
-                <div>${escHtml(x.q)}</div>
-                <button type="button" class="ans-btn" onclick="toggleAns('bt-${i}', this)">Жауабын көру</button>
-                <div class="ans-box" id="bt-${i}">${formatAnswer(x.a, false)}</div>
+                <div>${x.q}</div>
+                <button class="ans-btn" onclick="toggleAns('bt-${i}', this)">Жауабын көру</button>
+                <div class="ans-box" id="bt-${i}">${x.a}</div>
               </div>
             `).join("") || "<p>Табылмады</p>"}
           </div>
@@ -1401,9 +758,9 @@ int main() {
           <div class="bank-list">
             ${fAlgE.map((x, i) => `
               <div class="bank-row">
-                <div><strong>${i + 1}.</strong> ${escHtml(x.q)}</div>
-                <button type="button" class="ans-btn" onclick="toggleAns('be-${i}', this)">Жауабын көру</button>
-                <div class="ans-box" id="be-${i}">${formatAnswer(x.a, true)}</div>
+                <div><strong>${i + 1}.</strong> ${x.q}</div>
+                <button class="ans-btn" onclick="toggleAns('be-${i}', this)">Жауабын көру</button>
+                <div class="ans-box" id="be-${i}">${x.a}</div>
               </div>
             `).join("") || "<p>Табылмады</p>"}
           </div>
@@ -1415,17 +772,17 @@ int main() {
               <div class="bank-row">
                 <strong>Билет №${t.num}</strong>
                 <div class="sa-sub">
-                  <div>1) ${escHtml(t.q1)}</div>
-                  <button type="button" class="ans-btn" onclick="toggleAns('bsa1-${t.num}', this)">Жауабын көру</button>
-                  <div class="ans-box" id="bsa1-${t.num}">${formatAnswer(t.a1, false)}</div>
+                  <div>1) ${t.q1}</div>
+                  <button class="ans-btn" onclick="toggleAns('bsa1-${t.num}', this)">Жауабын көру</button>
+                  <div class="ans-box" id="bsa1-${t.num}">${t.a1}</div>
                 </div>
                 <div class="sa-sub">
-                  <div>2) ${escHtml(t.q2)}</div>
-                  <button type="button" class="ans-btn" onclick="toggleAns('bsa2-${t.num}', this)">Жауабын көру</button>
-                  <div class="ans-box" id="bsa2-${t.num}">${formatAnswer(t.a2, false)}</div>
+                  <div>2) ${t.q2}</div>
+                  <button class="ans-btn" onclick="toggleAns('bsa2-${t.num}', this)">Жауабын көру</button>
+                  <div class="ans-box" id="bsa2-${t.num}">${t.a2}</div>
                 </div>
                 <div class="sa-sub">
-                  <div>3) ${escHtml(t.q3)}</div>
+                  <div>3) ${t.q3}</div>
                 </div>
               </div>
             `).join("") || "<p>Табылмады</p>"}
@@ -1435,6 +792,22 @@ int main() {
     }
 
     generateAlgTicket();
+    const ADMIN_PIN = "GitHub2026"; // Өз ПИН-кодыңызға өзгертіңіз
+
+function checkPin() {
+  const val = document.getElementById("pinInput").value.trim();
+  const err = document.getElementById("pinError");
+  if (val === ADMIN_PIN) {
+    document.getElementById("pinLock").classList.add("hidden");
+    err.textContent = "";
+  } else {
+    err.textContent = "ПИН-код қате. Қайта тексеріңіз.";
+  }
+}
+
+document.getElementById("pinInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkPin();
+});
   </script>
 </body>
 </html>
